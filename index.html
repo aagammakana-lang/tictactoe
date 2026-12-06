@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="A little tic-tac-toe, beautifully played." />
+    <title>Three in a Row — Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Three in a Row home"><span class="wordmark-mark">✳</span> PLAYROOM</a>
+        <span class="topbar-note">A CLASSIC, WITH A LITTLE SPARK</span>
+        <button class="sound-button" type="button" aria-label="Toggle sound" aria-pressed="false"><span class="sound-icon">♪</span><span class="sound-label">SOUND OFF</span></button>
+      </header>
+
+      <section class="game-layout" aria-labelledby="game-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> THE LITTLE STRATEGY GAME</p>
+          <h1 id="game-title">Three in<br /><span>a row.</span></h1>
+          <p class="intro-copy">A familiar favorite. A fresh little face-off.<br />Your move, whenever you're ready.</p>
+
+          <div class="mode-picker" role="group" aria-label="Choose game mode">
+            <button class="mode-button active" type="button" data-mode="friend" aria-pressed="true"><span class="mode-icon">♙♙</span><span>With a friend</span></button>
+            <button class="mode-button" type="button" data-mode="computer" aria-pressed="false"><span class="mode-icon">✦</span><span>Vs. computer</span></button>
+          </div>
+
+          <div class="score-card" aria-label="Match score">
+            <div class="score-heading"><span>THE SCORE</span><span class="score-live"><i></i> LIVE MATCH</span></div>
+            <div class="scores">
+              <div class="score-player"><span class="score-symbol x-symbol">×</span><span class="score-name">PLAYER X</span><strong id="score-x">0</strong></div>
+              <span class="score-divider">—</span>
+              <div class="score-player"><span class="score-symbol o-symbol">○</span><span class="score-name">PLAYER O</span><strong id="score-o">0</strong></div>
+              <span class="score-divider">—</span>
+              <div class="score-player"><span class="score-symbol draw-symbol">≋</span><span class="score-name">DRAWS</span><strong id="score-draw">0</strong></div>
+            </div>
+          </div>
+          <p class="keyboard-tip"><kbd>1</kbd>–<kbd>9</kbd> to play <span>·</span> <kbd>R</kbd> to restart</p>
+        </div>
+
+        <div class="board-side">
+          <div class="game-card">
+            <div class="game-card-top"><span class="round-label">ROUND <b id="round-number">01</b></span><span class="turn-indicator"><i id="turn-dot"></i><span id="turn-label">X'S TURN</span></span></div>
+            <div class="board" role="grid" aria-label="Tic tac toe board">
+              <button class="cell" data-cell="0" role="gridcell" aria-label="Row 1, column 1, empty"><span></span></button>
+              <button class="cell" data-cell="1" role="gridcell" aria-label="Row 1, column 2, empty"><span></span></button>
+              <button class="cell" data-cell="2" role="gridcell" aria-label="Row 1, column 3, empty"><span></span></button>
+              <button class="cell" data-cell="3" role="gridcell" aria-label="Row 2, column 1, empty"><span></span></button>
+              <button class="cell" data-cell="4" role="gridcell" aria-label="Row 2, column 2, empty"><span></span></button>
+              <button class="cell" data-cell="5" role="gridcell" aria-label="Row 2, column 3, empty"><span></span></button>
+              <button class="cell" data-cell="6" role="gridcell" aria-label="Row 3, column 1, empty"><span></span></button>
+              <button class="cell" data-cell="7" role="gridcell" aria-label="Row 3, column 2, empty"><span></span></button>
+              <button class="cell" data-cell="8" role="gridcell" aria-label="Row 3, column 3, empty"><span></span></button>
+            </div>
+            <div class="game-message" aria-live="polite"><span class="message-star">✦</span><span id="message">Looking good. Make your first move.</span><span class="message-star">✦</span></div>
+          </div>
+          <div class="game-actions"><button class="reset-button" id="reset-round" type="button"><span>↺</span> RESET ROUND</button><button class="new-game-button" id="new-game" type="button">NEW GAME <span>→</span></button></div>
+          <p class="board-caption"><span>✳</span> NO PRESSURE. JUST ONE MORE ROUND.</p>
+        </div>
+      </section>
+
+      <footer class="footer"><span>MADE FOR THE IN-BETWEEN MOMENTS</span><span>TAKE TURNS. HAVE FUN. <b>✳</b></span></footer>
+    </main>
+  </body>
+</html>
